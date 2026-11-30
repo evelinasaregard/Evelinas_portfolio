@@ -46,7 +46,7 @@ assets/images/      Bilder
 - [x] **6. Start: Expertise** – Skills, Tools, Education, Experience
 - [x] **7. About** – ABOUT ME, presentationstext, porträtt med linjer
 - [x] **8. Case-mall (Case 01)** – titel, intro (Backstory, The Case, Team & Tools), bildpar, färgpalett, helbilder, case-navigering (Home / Back to top / Next case)
-- [ ] **9. Case 02–04** – samma mall, rätt numrering och "Next case"-länkar
+- [x] **9. Case 02–04** – samma mall, rätt numrering och "Next case"-länkar
 - [ ] **10. Slutkontroll** – jämför varje sida mot Figma i 375, 768 och 1440 px, tillgänglighet (alt-texter, fokus, kontrast), validering av HTML/CSS
 
 ## Att fylla i senare (från dig)
