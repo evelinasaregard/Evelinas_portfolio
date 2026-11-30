@@ -9,9 +9,10 @@ Hemsida i HTML och vanlig CSS, byggd efter Figma-filen
 |---|---|
 | Typsnitt | `Helvetica, Arial, sans-serif` – inga fontfiler |
 | JavaScript | Inget. Mobilmenyn öppnas med ren CSS, case-slidern är CSS scroll-snap |
+| Navigation | Första rutan heter "Evelina" (inte "Evelinas portfolio" som i Figma) så att den får plats från 768 px |
 | Innehåll | Desktopversionen i Figma gäller (Expertise: Figma, Canva, IT Högskolan …). Expertise visas inte på About |
 | Git | Lokalt repo, commit efter varje steg. Pushas till GitHub (privat repo) |
-| Responsivitet | Mobil först (Figma 375 px) → desktop (Figma 1440 px). Grid byter vid 768 px, navigationen vid 900 px (texten får inte plats tidigare) |
+| Responsivitet | Mobil först (Figma 375 px) → desktop (Figma 1440 px). Brytpunkt vid 768 px |
 | Konturtext & vågor | "PORTFOLIO", "PROJECT", "ABOUT ME", "LET'S TALK!" och vågorna exporteras som SVG från Figma så att de blir exakt som designen |
 | Bilder | Grå platshållare som i Figma tills riktiga bilder finns. Porträttet på About exporteras från Figma |
 

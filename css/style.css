@@ -314,11 +314,9 @@ body {
 
 /* 8. Navigation
    ==========================================================================
-   Mobil: "Evelinas portfolio" + MENU/CLOSE. Menyn under öppnas med en
+   Mobil: "Evelina" + MENU/CLOSE. Menyn under öppnas med en
    dold checkbox (#nav-toggle) som label-rutan kryssar i – ingen JS.
-   Desktop (från 900 px): fyra lika breda rutor. Brytpunkten ligger vid
-   900 px och inte 768 px eftersom "EVELINAS PORTFOLIO" inte får plats i
-   en fjärdedel av skärmen smalare än så.
+   Desktop (från 768 px, samma som griden): fyra lika breda rutor.
    ========================================================================== */
 
 .site-nav {
@@ -397,7 +395,7 @@ body {
   display: flex;
 }
 
-@media (min-width: 900px) {
+@media (min-width: 768px) {
   .nav-cell {
     flex: 1 0 0;
     min-width: 0;
