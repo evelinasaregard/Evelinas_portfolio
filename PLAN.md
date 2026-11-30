@@ -36,7 +36,7 @@ assets/images/      Bilder
 ## Steg (en commit per steg)
 
 - [x] **0. Uppstart** – frågor, plan, repo
-- [ ] **1. Grund** – HTML-skelett för alla sidor, CSS-variabler, reset, typografi, grid, brytpunkter
+- [x] **1. Grund** – HTML-skelett för alla sidor, CSS-variabler, reset, typografi, grid, brytpunkter
 - [ ] **2. Navigation** – desktop: fyra rutor med kant. Mobil: namn + MENU som öppnar menyn (ren CSS)
 - [ ] **3. Footer** – blå "LET'S TALK!" + knappar (Email, LinkedIn, Instagram, Download CV)
 - [ ] **4. Start: Title Section** – namn, roll, PORTFOLIO, vågor

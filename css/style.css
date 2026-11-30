@@ -1,0 +1,290 @@
+/* ==========================================================================
+   Evelinas Portfolio
+   --------------------------------------------------------------------------
+   Mobil först: grundvärdena är Figmas mobilram (375 px).
+   Storlekar som skiljer sig mellan mobil och desktop växer mjukt med
+   clamp() från 375 px till 1440 px, så att båda Figma-ramarna stämmer
+   exakt och allt däremellan skalar jämnt.
+
+   Formel för clamp:  clamp(min, a + b vw, max)
+     b = (max − min) / 1065 × 100      (1065 = 1440 − 375)
+     a = min − (max − min) / 1065 × 375
+
+   1. Design-tokens
+   2. Reset
+   3. Bas
+   4. Typografi
+   5. Layout & grid
+   6. Hjälpklasser
+   ========================================================================== */
+
+
+/* 1. Design-tokens
+   ========================================================================== */
+
+:root {
+  /* Färger */
+  --color-accent: #1540e4;
+  --color-text: #242424;
+  --color-border: #242424;
+  --color-background: #f1f1f1;
+  --color-text-muted: #6e6e6e;
+  --color-text-inverse: #f1f1f1;
+  --color-surface: #c3c3c3;
+  --gray-500: #484848;
+  --gray-300: #989898;
+  --gray-200: #c3c3c3;
+
+  /* Typsnitt */
+  --font-family: Helvetica, Arial, sans-serif;
+
+  /* Body lg – 16/24, +0.3 px (samma på mobil och desktop) */
+  --body-lg-font-size: 16px;
+  --body-lg-line-height: 24px;
+  --body-lg-letter-spacing: 0.3px;
+
+  /* H3 – 24 → 32 px, radhöjd 1.2, spärrning 0.75em (18 → 24 px) */
+  --h3-font-size: clamp(24px, 21.183px + 0.7512vw, 32px);
+  --h3-line-height: 1.2;
+  --h3-letter-spacing: 0.75em;
+
+  /* H2 – 48 → 120 px, radhöjd 52 → 129.5 px, spärrning −2.6 → −6.5 px */
+  --h2-font-size: clamp(48px, 22.648px + 6.7606vw, 120px);
+  --h2-line-height: 1.08;
+  --h2-letter-spacing: -0.0542em;
+
+  /* Display Hero – 65 → 256 px (PORTFOLIO) */
+  --display-hero-font-size: clamp(65px, -2.254px + 17.9343vw, 256px);
+  --display-hero-line-height: 1;
+  --display-hero-letter-spacing: -0.0516em;
+
+  /* Display Footer – 112 → 320 px (LET'S TALK!) */
+  --display-footer-font-size: clamp(112px, 38.761px + 19.5305vw, 320px);
+  --display-footer-line-height: 0.92;
+  --display-footer-letter-spacing: -0.0516em;
+
+  /* Grid – 6 kolumner / 8 px på mobil, 12 kolumner / 16 px på desktop */
+  --grid-columns: 6;
+  --grid-margin: 8px;
+  --grid-gap: 8px;
+
+  /* Avstånd */
+  --spacing-section-y: clamp(48px, 36.732px + 3.0047vw, 80px);
+  --spacing-stack: clamp(24px, 21.183px + 0.7512vw, 32px);
+  --spacing-hero-bottom: 48px;
+
+  /* Höjder */
+  --size-hero-min-height: clamp(660px, 624.789px + 9.3897vw, 760px);
+  --size-footer-height: clamp(660px, 575.493px + 22.535vw, 900px);
+
+  /* Övrigt */
+  --border-width: 1px;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --grid-columns: 12;
+    --grid-margin: 16px;
+    --grid-gap: 16px;
+  }
+}
+
+
+/* 2. Reset
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+img,
+picture,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  overflow-wrap: break-word;
+}
+
+
+/* 3. Bas
+   ========================================================================== */
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-family);
+  font-size: var(--body-lg-font-size);
+  font-weight: 400;
+  line-height: var(--body-lg-line-height);
+  letter-spacing: var(--body-lg-letter-spacing);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+
+/* 4. Typografi
+   ========================================================================== */
+
+/* Body lg caps – brödtext i versaler (nav, etiketter, knappar) */
+.text-caps {
+  font-size: var(--body-lg-font-size);
+  line-height: var(--body-lg-line-height);
+  letter-spacing: var(--body-lg-letter-spacing);
+  text-transform: uppercase;
+}
+
+.text-muted {
+  color: var(--color-text-muted);
+}
+
+/* H2 caps – "SELECTED WORK", "EXPERTISE" */
+.h2 {
+  font-size: var(--h2-font-size);
+  font-weight: 400;
+  line-height: var(--h2-line-height);
+  letter-spacing: var(--h2-letter-spacing);
+  text-transform: uppercase;
+}
+
+/* H3 – spärrad text, t.ex. "E V E L I N A" */
+.h3 {
+  font-size: var(--h3-font-size);
+  font-weight: 400;
+  line-height: var(--h3-line-height);
+  letter-spacing: var(--h3-letter-spacing);
+  text-transform: uppercase;
+}
+
+/* Display – stor kursiv fet text (används som fallback bakom SVG:erna) */
+.display-hero,
+.display-footer {
+  font-weight: 700;
+  font-style: oblique;
+  text-transform: uppercase;
+}
+
+.display-hero {
+  font-size: var(--display-hero-font-size);
+  line-height: var(--display-hero-line-height);
+  letter-spacing: var(--display-hero-letter-spacing);
+}
+
+.display-footer {
+  font-size: var(--display-footer-font-size);
+  line-height: var(--display-footer-line-height);
+  letter-spacing: var(--display-footer-letter-spacing);
+}
+
+
+/* 5. Layout & grid
+   ========================================================================== */
+
+/* Sidmarginal – innehållet ligger 8 px (mobil) / 16 px (desktop) från kanten */
+.container {
+  padding-inline: var(--grid-margin);
+}
+
+/* 6/12-kolumners grid. Barn placeras med grid-column, t.ex. span 3 */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+  column-gap: var(--grid-gap);
+}
+
+.section {
+  padding-block: var(--spacing-section-y);
+}
+
+
+/* 6. Hjälpklasser
+   ========================================================================== */
+
+/* Dölj visuellt men behåll för skärmläsare */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* "Hoppa till innehåll"-länk, syns bara vid tangentbordsfokus */
+.skip-link {
+  position: absolute;
+  top: var(--grid-margin);
+  left: var(--grid-margin);
+  z-index: 100;
+  padding: 8px 12px;
+  background-color: var(--color-accent);
+  color: var(--color-text-inverse);
+  text-transform: uppercase;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
