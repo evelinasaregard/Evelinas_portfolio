@@ -21,6 +21,7 @@
    9. Knappar
    10. Footer
    11. Start: Title Section
+   12. Start: Case Slider
    ========================================================================== */
 
 
@@ -601,4 +602,98 @@ body {
     top: 11.3%;
     width: 98.9%;
   }
+}
+
+
+/* 12. Start: Case Slider
+   ==========================================================================
+   "SELECTED WORK" + en rad med projektkort som scrollas i sidled.
+   Ren CSS: overflow-x + scroll-snap, så att korten stannar rakt.
+   Korten är 300 px (mobil) → 560 px (desktop) breda.
+   ========================================================================== */
+
+.case-slider {
+  display: grid;
+  row-gap: var(--spacing-stack);
+}
+
+.slider {
+  display: flex;
+  gap: var(--grid-gap);
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  /* Ingen synlig scrollbar, som i Figma */
+  scrollbar-width: none;
+}
+
+.slider::-webkit-scrollbar {
+  display: none;
+}
+
+.slider:focus-visible {
+  outline-offset: 4px;
+}
+
+.case-card {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  gap: 24px;
+  width: clamp(300px, 208.451px + 24.413vw, 560px);
+  scroll-snap-align: start;
+  text-transform: uppercase;
+}
+
+.case-card-meta > span {
+  display: block;
+}
+
+/* Bild 4:5. Platshållaren är grå med text i mitten.
+   Riktiga bilder visas i gråskala och får färg vid hover. */
+.case-card-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background-color: var(--color-surface);
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.case-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1);
+}
+
+.case-card-image:hover img,
+.case-card:focus-within img {
+  filter: none;
+}
+
+/* Read more – kantlinje, hover: fylls blå med ljus text */
+.read-more {
+  display: flex;
+  align-items: center;
+  gap: var(--grid-gap);
+  padding: var(--grid-gap);
+  border: var(--border-width) solid var(--color-border);
+  white-space: nowrap;
+}
+
+/* Helvetica saknar →, så pilen hämtas från Apple Symbols (samma tunna
+   pil som i Figma). Andra datorer använder sin vanliga pil. */
+.arrow {
+  font-family: "Apple Symbols", var(--font-family);
+}
+
+.read-more:hover,
+.read-more:focus-visible {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-text-inverse);
 }
