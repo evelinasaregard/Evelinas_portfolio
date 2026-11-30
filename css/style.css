@@ -20,6 +20,7 @@
    8. Navigation
    9. Knappar
    10. Footer
+   11. Start: Title Section
    ========================================================================== */
 
 
@@ -517,5 +518,87 @@ body {
 @media (min-width: 768px) {
   .footer-buttons {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+
+/* 11. Start: Title Section
+   ==========================================================================
+   Namn och roll överst (under varandra på mobil, bredvid varandra från
+   768 px). PORTFOLIO + våg centreras i det lediga utrymmet under.
+   Sektionen är minst 660 px (mobil) → 760 px (desktop) hög.
+   ========================================================================== */
+
+.title-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto minmax(0, 1fr);
+  column-gap: var(--grid-gap);
+  row-gap: var(--spacing-stack);
+  min-height: var(--size-hero-min-height);
+  padding-top: var(--spacing-section-y);
+  padding-bottom: var(--spacing-hero-bottom);
+}
+
+/* Spärrad, centrerad text: CSS lägger spärrningen även efter sista
+   bokstaven, vilket flyttar texten åt vänster. Lika mycket padding till
+   vänster centrerar den igen. */
+.title-name,
+.title-role {
+  text-align: center;
+  padding-left: var(--h3-letter-spacing);
+}
+
+.title-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-stack);
+  align-self: center;
+  overflow: hidden;
+}
+
+/* PORTFOLIO – konturtext i accentfärg */
+.title-display {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--color-accent);
+  text-align: center;
+  /* Den lutande texten hamnar lite till höger jämfört med Figma */
+  transform: translateX(-0.04em);
+}
+
+/* Vågen – SVG:n ligger på samma plats i sin ruta som i Figma */
+.wave {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 359 / 39;
+}
+
+.wave img {
+  position: absolute;
+  top: 8.8%;
+  left: 50%;
+  width: 99.4%;
+  height: auto;
+  transform: translateX(-50%);
+}
+
+@media (min-width: 768px) {
+  .title-section {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .title-group {
+    grid-column: 1 / -1;
+  }
+
+  .wave {
+    aspect-ratio: 1408 / 152;
+  }
+
+  .wave img {
+    top: 11.3%;
+    width: 98.9%;
   }
 }

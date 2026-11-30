@@ -41,7 +41,7 @@ assets/images/      Bilder
 - [x] **1. Grund** – HTML-skelett för alla sidor, CSS-variabler, reset, typografi, grid, brytpunkter
 - [x] **2. Navigation** – desktop: fyra rutor med kant. Mobil: namn + MENU som öppnar menyn (ren CSS)
 - [x] **3. Footer** – blå "LET'S TALK!" + knappar (Email, LinkedIn, Instagram, Download CV)
-- [ ] **4. Start: Title Section** – namn, roll, PORTFOLIO, vågor
+- [x] **4. Start: Title Section** – namn, roll, PORTFOLIO, vågor
 - [ ] **5. Start: Case Slider** – "SELECTED WORK", kort med nummer, år, bild 4:5, text, Read more
 - [ ] **6. Start: Expertise** – Skills, Tools, Education, Experience
 - [ ] **7. About** – ABOUT ME, presentationstext, porträtt med linjer
