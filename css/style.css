@@ -22,6 +22,7 @@
    10. Footer
    11. Start: Title Section
    12. Start: Case Slider
+   13. Start: Expertise
    ========================================================================== */
 
 
@@ -696,4 +697,38 @@ body {
   background-color: var(--color-accent);
   border-color: var(--color-accent);
   color: var(--color-text-inverse);
+}
+
+
+/* 13. Start: Expertise
+   ==========================================================================
+   Fyra listor som radbryts med flexbox (wrap): 2 + 2 på mobil, 4 i rad
+   på desktop. Varje lista är 171 px (mobil) → 220 px (desktop) bred.
+   ========================================================================== */
+
+.expertise {
+  display: grid;
+  row-gap: var(--spacing-stack);
+}
+
+.expertise-lists {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 32px var(--grid-gap);
+  text-transform: uppercase;
+}
+
+.expertise-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: clamp(171px, 153.746px + 4.601vw, 220px);
+}
+
+.expertise-label {
+  font-size: inherit;
+  font-weight: 400;
+  line-height: inherit;
+  color: var(--color-text-muted);
 }
