@@ -23,6 +23,7 @@
    11. Start: Title Section
    12. Start: Case Slider
    13. Start: Expertise
+   14. About
    ========================================================================== */
 
 
@@ -64,6 +65,11 @@
   --display-hero-font-size: clamp(65px, -2.254px + 17.9343vw, 256px);
   --display-hero-line-height: 1;
   --display-hero-letter-spacing: -0.0516em;
+
+  /* Display – 64 → 210 px (ABOUT ME, PROJECT) */
+  --display-font-size: clamp(64px, 12.592px + 13.7089vw, 210px);
+  --display-line-height: 1.004;
+  --display-letter-spacing: -0.0515em;
 
   /* Display Footer – 112 → 320 px (LET'S TALK!) */
   --display-footer-font-size: clamp(112px, 38.761px + 19.5305vw, 320px);
@@ -223,6 +229,7 @@ body {
 }
 
 /* Display – stor kursiv fet text (används som fallback bakom SVG:erna) */
+.display,
 .display-hero,
 .display-footer {
   font-weight: 700;
@@ -234,6 +241,12 @@ body {
   font-size: var(--display-hero-font-size);
   line-height: var(--display-hero-line-height);
   letter-spacing: var(--display-hero-letter-spacing);
+}
+
+.display {
+  font-size: var(--display-font-size);
+  line-height: var(--display-line-height);
+  letter-spacing: var(--display-letter-spacing);
 }
 
 .display-footer {
@@ -731,4 +744,98 @@ body {
   font-weight: 400;
   line-height: inherit;
   color: var(--color-text-muted);
+}
+
+
+/* 14. About
+   ==========================================================================
+   Hero: en ruta 480 px (mobil) → 720 px (desktop) hög med ABOUT ME
+   nere till vänster, konturtext som fylls vid hover.
+   Statement: stor text + porträtt. På mobil ligger porträttet under
+   texten (kolumn 2–6). På desktop ligger de i samma rad: texten till
+   vänster och porträttet nere till höger.
+   ========================================================================== */
+
+.about-hero {
+  padding-bottom: var(--spacing-section-y);
+}
+
+.about-hero-image {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: clamp(480px, 395.493px + 22.535vw, 720px);
+  padding: 0 var(--grid-margin) var(--grid-margin);
+  overflow: hidden;
+}
+
+.about-title {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--color-accent);
+  /* Den lutande texten hamnar lite till höger jämfört med Figma */
+  transform: translateX(-0.06em);
+}
+
+.about-title:hover {
+  color: var(--color-accent);
+}
+
+.about-statement {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+  column-gap: var(--grid-gap);
+  row-gap: var(--spacing-stack);
+  padding-top: var(--spacing-section-y);
+}
+
+.about-statement-text {
+  grid-column: 1 / -1;
+}
+
+.portrait-card {
+  grid-column: 2 / -1;
+  align-self: end;
+  height: 300px;
+  overflow: hidden;
+  border-radius: 1px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.portrait-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (min-width: 768px) {
+  /* Text och porträtt i samma rutnätscell, porträttet nere till höger.
+     Bredderna är Figmas 872 px och 577 px av 1408 px. */
+  .about-statement-text,
+  .portrait-card {
+    grid-row: 1;
+    grid-column: 1 / -1;
+  }
+
+  .about-statement-text {
+    justify-self: start;
+    width: 61.93%;
+  }
+
+  .portrait-card {
+    position: relative;
+    justify-self: end;
+    width: 40.98%;
+    height: auto;
+    aspect-ratio: 577 / 725;
+  }
+
+  /* Figma visar bilden något utdragen på höjden och beskuren nedtill */
+  .portrait-card img {
+    position: absolute;
+    top: -0.06%;
+    left: 0.07%;
+    width: 99.93%;
+    height: 111.52%;
+    object-fit: fill;
+  }
 }
