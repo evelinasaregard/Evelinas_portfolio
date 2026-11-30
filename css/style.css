@@ -812,7 +812,10 @@ body {
   position: relative;
   grid-column: 2 / -1;
   align-self: end;
-  height: 300px;
+  /* Figmas mobilruta är 298 × 300 px. Proportioner istället för fast höjd,
+     så att bilden beskärs lika mycket i alla mobilbredder (med fast höjd
+     försvann mer och mer av bilden nertill ju bredare skärmen var). */
+  aspect-ratio: 298 / 300;
   /* Klipp bilden i sidled och nertill (mot footern), men inte upptill –
      annars bryts de blå linjerna vid rutans överkant.
      overflow-x: clip hindrar att bilden gör sidan bredare,
