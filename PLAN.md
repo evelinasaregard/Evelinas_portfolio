@@ -15,7 +15,7 @@ Hemsida i HTML och vanlig CSS, byggd efter Figma-filen
 | Responsivitet | Mobil först (Figma 375 px) → desktop (Figma 1440 px). Brytpunkt vid 768 px. About-texten och porträttet hamnar bredvid varandra först från 1200 px (annars bryts ord mitt i) |
 | Konturtext | "PORTFOLIO", "PROJECT", "ABOUT ME" och "LET'S TALK!" är riktig text med CSS-kontur (`-webkit-text-stroke`), så att den kan fyllas vid hover som Figma anger och läses av skärmläsare |
 | Vågor | Exporteras som SVG från Figma |
-| Bilder | Grå platshållare som i Figma tills riktiga bilder finns. Porträttet på About är Figmas genomskinliga PNG (1,9 MB), utan Figmas skugga (borttagen med flit). Kan göras mindre som WebP (behåller genomskinligheten), t.ex. med squoosh.app |
+| Bilder | Grå platshållare som i Figma tills riktiga bilder finns. Porträttet på About är Figmas genomskinliga PNG (1,9 MB), utan Figmas skugga och utan beskärning nertill (båda med flit – hela bilden syns, linjerna får sticka ut i sidled från 768 px). Kan göras mindre som WebP (behåller genomskinligheten), t.ex. med squoosh.app |
 
 ## Design-tokens (från Figma)
 

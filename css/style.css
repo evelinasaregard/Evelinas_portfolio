@@ -805,49 +805,42 @@ body {
 }
 
 /* Porträttet är en utklippt PNG med genomskinlig bakgrund.
-   Ingen skugga (Figmas skugga på rutan är borttagen med flit, den syntes
-   som en grå dimma runt personen).
-   Bildens storlek och läge i rutan är uppmätta mot Figma. */
+   - Ingen skugga (Figmas skugga på rutan är borttagen med flit, den
+     syntes som en grå dimma runt personen).
+   - Hela bilden syns: rutan blir lika hög som bilden, så inget klipps
+     nertill (i Figma klipps 10–20 % mot footern).
+   - Bildens bredd, läge och övre kant är uppmätta mot Figma.
+   Negativ margin-top lyfter bilden så att de blå linjerna sticker upp
+   ovanför rutan som i Figma (procent i margin räknas på bredden). */
 .portrait-card {
   position: relative;
   grid-column: 2 / -1;
   align-self: end;
-  /* Figmas mobilruta är 298 × 300 px. Proportioner istället för fast höjd,
-     så att bilden beskärs lika mycket i alla mobilbredder (med fast höjd
-     försvann mer och mer av bilden nertill ju bredare skärmen var). */
-  aspect-ratio: 298 / 300;
-  /* Klipp bilden i sidled och nertill (mot footern), men inte upptill –
-     annars bryts de blå linjerna vid rutans överkant.
-     overflow-x: clip hindrar att bilden gör sidan bredare,
-     clip-path klipper nertill men låter bilden gå 100 px uppåt. */
+  /* overflow-x: clip hindrar att bilden gör sidan bredare,
+     clip-path klipper i sidled men låter linjerna gå 100 px uppåt */
   overflow-x: clip;
   clip-path: inset(-100px 0 0 0);
 }
 
-/* Mobil: full bredd, centrerad på höjden (som object-fit: cover) */
+/* Mobil: full bredd, linjerna 12 % av bredden ovanför rutan */
 .portrait-card img {
-  position: absolute;
-  top: -12.03%;
-  left: 0;
+  display: block;
   width: 100%;
   max-width: none;
   height: auto;
+  margin-top: -12.12%;
 }
 
-/* Mellanstorlek: porträttet under texten, högerställt, i Figmas
-   desktopproportioner */
+/* Mellanstorlek: porträttet under texten, högerställt */
 @media (min-width: 768px) and (max-width: 1199px) {
   .portrait-card {
     grid-column: 6 / -1;
-    height: auto;
-    aspect-ratio: 577 / 725;
   }
 }
 
-/* Från 768 px: samma beskärning som Figmas desktop – bilden är förstorad
-   och något utdragen på höjden, och sticker ut utanför rutan.
-   Linjerna får sticka ut även i sidled (bara nederkanten klipps), och
-   sektionen klipper i sidled så att sidan inte blir bredare än skärmen. */
+/* Från 768 px: samma bild som Figmas desktop – förstorad, något
+   utdragen på höjden och utanför rutan åt sidorna.
+   Sektionen klipper i sidled så att sidan inte blir bredare än skärmen. */
 @media (min-width: 768px) {
   .about-statement {
     overflow-x: clip;
@@ -859,10 +852,10 @@ body {
   }
 
   .portrait-card img {
-    top: -5.38%;
-    left: -8.32%;
     width: 120.6%;
-    height: 133.66%;
+    margin-left: -8.32%;
+    margin-top: -6.76%;
+    aspect-ratio: 695.9 / 969;
   }
 }
 
@@ -877,16 +870,22 @@ body {
     grid-column: 1 / -1;
   }
 
+  /* Luft under texten, lika mycket som bilden är längre än Figmas ruta
+     (930 i stället för 725 px vid 1440 px = 14,56 % av bredden). Då står
+     huvudet kvar där det var i Figma och resten av bilden fortsätter
+     nedåt, i stället för att håret glider upp över texten. */
   .about-statement-text {
+    /* Texten ligger ovanpå bilden så att håret inte döljer den */
+    position: relative;
+    z-index: 1;
     justify-self: start;
     width: 61.93%;
+    margin-bottom: 14.56%;
   }
 
   .portrait-card {
     justify-self: end;
     width: 40.98%;
-    height: auto;
-    aspect-ratio: 577 / 725;
   }
 }
 
