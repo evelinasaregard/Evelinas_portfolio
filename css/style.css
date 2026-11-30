@@ -199,18 +199,6 @@ body {
 /* 4. Typografi
    ========================================================================== */
 
-/* Body lg caps – brödtext i versaler (nav, etiketter, knappar) */
-.text-caps {
-  font-size: var(--body-lg-font-size);
-  line-height: var(--body-lg-line-height);
-  letter-spacing: var(--body-lg-letter-spacing);
-  text-transform: uppercase;
-}
-
-.text-muted {
-  color: var(--color-text-muted);
-}
-
 /* H2 caps – "SELECTED WORK", "EXPERTISE" */
 .h2 {
   font-size: var(--h2-font-size);
@@ -263,13 +251,6 @@ body {
 /* Sidmarginal – innehållet ligger 8 px (mobil) / 16 px (desktop) från kanten */
 .container {
   padding-inline: var(--grid-margin);
-}
-
-/* 6/12-kolumners grid. Barn placeras med grid-column, t.ex. span 3 */
-.grid {
-  display: grid;
-  grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
-  column-gap: var(--grid-gap);
 }
 
 .section {
@@ -424,6 +405,8 @@ body {
     display: flex;
   }
 
+  /* Kryssrutan döljs helt på desktop så att den inte går att tabba till */
+  .nav-toggle,
   .nav-cell--toggle,
   .nav-menu,
   .nav-toggle:checked ~ .nav-menu {
@@ -633,6 +616,9 @@ body {
 }
 
 .slider {
+  /* position: relative gör att även dolda skärmläsartexter (som är
+     position: absolute) klipps av slidern och inte breddar sidan */
+  position: relative;
   display: flex;
   gap: var(--grid-gap);
   overflow-x: auto;
@@ -742,6 +728,13 @@ body {
   width: clamp(171px, 153.746px + 4.601vw, 220px);
 }
 
+/* I Figma är listytan 137 px hög på desktop, även om listorna är lägre */
+@media (min-width: 768px) {
+  .expertise-lists {
+    min-height: 137px;
+  }
+}
+
 .expertise-label {
   font-size: inherit;
   font-weight: 400;
@@ -810,7 +803,23 @@ body {
   object-fit: cover;
 }
 
-@media (min-width: 768px) {
+/* Mellanstorlek: porträttet under texten, högerställt, i Figmas
+   desktopproportioner */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .portrait-card {
+    grid-column: 6 / -1;
+    height: auto;
+    aspect-ratio: 577 / 725;
+  }
+
+  .portrait-card img {
+    object-position: top;
+  }
+}
+
+/* Från 1200 px får texten plats bredvid porträttet utan att ord bryts
+   (smalare än ca 1115 px delas "PROTOTYPING." mitt i ordet) */
+@media (min-width: 1200px) {
   /* Text och porträtt i samma rutnätscell, porträttet nere till höger.
      Bredderna är Figmas 872 px och 577 px av 1408 px. */
   .about-statement-text,

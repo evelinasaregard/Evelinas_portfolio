@@ -12,10 +12,10 @@ Hemsida i HTML och vanlig CSS, byggd efter Figma-filen
 | Navigation | Första rutan heter "Evelina" (inte "Evelinas portfolio" som i Figma) så att den får plats från 768 px |
 | Innehåll | Desktopversionen i Figma gäller (Expertise: Figma, Canva, IT Högskolan …). Expertise visas inte på About |
 | Git | Lokalt repo, commit efter varje steg. Pushas till GitHub (privat repo) |
-| Responsivitet | Mobil först (Figma 375 px) → desktop (Figma 1440 px). Brytpunkt vid 768 px |
+| Responsivitet | Mobil först (Figma 375 px) → desktop (Figma 1440 px). Brytpunkt vid 768 px. About-texten och porträttet hamnar bredvid varandra först från 1200 px (annars bryts ord mitt i) |
 | Konturtext | "PORTFOLIO", "PROJECT", "ABOUT ME" och "LET'S TALK!" är riktig text med CSS-kontur (`-webkit-text-stroke`), så att den kan fyllas vid hover som Figma anger och läses av skärmläsare |
 | Vågor | Exporteras som SVG från Figma |
-| Bilder | Grå platshållare som i Figma tills riktiga bilder finns. Porträttet på About exporteras från Figma |
+| Bilder | Grå platshållare som i Figma tills riktiga bilder finns. Porträttet på About är exporterat från Figma och sparat som JPEG mot sidans bakgrundsfärg (259 kB istället för 1,9 MB) |
 
 ## Design-tokens (från Figma)
 
@@ -31,7 +31,7 @@ index.html          Start
 about.html          About
 case-01.html … case-04.html
 css/style.css       All CSS, uppdelad i tydliga avsnitt
-assets/svg/         Konturtexter, vågor
+assets/svg/         Vågen (mobil + desktop)
 assets/images/      Bilder
 ```
 
@@ -47,9 +47,22 @@ assets/images/      Bilder
 - [x] **7. About** – ABOUT ME, presentationstext, porträtt med linjer
 - [x] **8. Case-mall (Case 01)** – titel, intro (Backstory, The Case, Team & Tools), bildpar, färgpalett, helbilder, case-navigering (Home / Back to top / Next case)
 - [x] **9. Case 02–04** – samma mall, rätt numrering och "Next case"-länkar
-- [ ] **10. Slutkontroll** – jämför varje sida mot Figma i 375, 768 och 1440 px, tillgänglighet (alt-texter, fokus, kontrast), validering av HTML/CSS
+- [x] **10. Slutkontroll** – jämför varje sida mot Figma i 375, 768 och 1440 px, tillgänglighet (alt-texter, fokus, kontrast), validering av HTML/CSS
 
-## Att fylla i senare (från dig)
+## Resultat av slutkontrollen
 
-- Länkar till e-post, LinkedIn, Instagram och CV-fil
-- Riktiga projektbilder och texter för case 01–04
+- **Jämfört med Figma:** start-, About- och case-sidan är uppmätta pixel för pixel mot Figmas egna bilder i 375 och 1440 px. Allt ligger inom 1–5 px. Text ritas 2–3 px högre i Chrome än i Figma (samma typsnitt, olika radplacering).
+- **Mellanstorlekar:** inget sidled-scroll i 320, 375, 600, 767, 768, 1024, 1440 eller 1920 px.
+- **Tillgänglighet:** alla bilder har alt-text, `lang="en"`, logisk rubrikordning, synlig fokusmarkering, "Skip to content"-länk, och all riktig text klarar WCAG AA-kontrast (minst 4,5:1). Undantag: platshållartexten "Image" (2,9:1), som försvinner när bilderna läggs in.
+- **HTML/CSS:** inga felaktigt stängda taggar, inga dubbla id:n, inga trasiga interna länkar.
+
+## Förhandsvisning
+
+`.claude/launch.json` startar en liten lokal server (Node). Sidorna går också att öppna direkt i webbläsaren.
+
+## Kvar att göra (från dig)
+
+- Länkar till LinkedIn, Instagram och CV-fil (`TODO` i footern på varje sida)
+- Riktiga projektbilder och texter för case 01–04 (`TODO` på varje case-sida) och bilder i projektkorten på startsidan
+- Kontrollera att e-postadressen i footern (från Figma) är rätt
+- GitHub-repo att pusha till
