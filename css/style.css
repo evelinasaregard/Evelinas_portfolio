@@ -6,6 +6,9 @@
    clamp() från 375 px till 1440 px, så att båda Figma-ramarna stämmer
    exakt och allt däremellan skalar jämnt.
 
+   De stora rubrikerna (Display) får krympa vidare under 375 px så att
+   de får plats även på smala telefoner (t.ex. 320 px).
+
    Formel för clamp:  clamp(min, a + b vw, max)
      b = (max − min) / 1065 × 100      (1065 = 1440 − 375)
      a = min − (max − min) / 1065 × 375
@@ -63,17 +66,17 @@
   --h2-letter-spacing: -0.0542em;
 
   /* Display Hero – 65 → 256 px (PORTFOLIO) */
-  --display-hero-font-size: clamp(65px, -2.254px + 17.9343vw, 256px);
+  --display-hero-font-size: clamp(48px, -2.254px + 17.9343vw, 256px);
   --display-hero-line-height: 1;
   --display-hero-letter-spacing: -0.0516em;
 
   /* Display – 64 → 210 px (ABOUT ME, PROJECT) */
-  --display-font-size: clamp(64px, 12.592px + 13.7089vw, 210px);
+  --display-font-size: clamp(48px, 12.592px + 13.7089vw, 210px);
   --display-line-height: 1.004;
   --display-letter-spacing: -0.0515em;
 
   /* Display Footer – 112 → 320 px (LET'S TALK!) */
-  --display-footer-font-size: clamp(112px, 38.761px + 19.5305vw, 320px);
+  --display-footer-font-size: clamp(90px, 38.761px + 19.5305vw, 320px);
   --display-footer-line-height: 0.92;
   --display-footer-letter-spacing: -0.0516em;
 
@@ -568,8 +571,10 @@ body {
   color: transparent;
   -webkit-text-stroke: 1px var(--color-accent);
   text-align: center;
-  /* Den lutande texten hamnar lite till höger jämfört med Figma */
-  transform: translateX(-0.04em);
+  /* Den lutande texten hamnar till höger i sin ruta, så att sista O:et
+     klipps. Flyttad så att bokstäverna står mitt i rutan med lika mycket
+     luft på båda sidor (i Figma klipps O:et också). */
+  transform: translateX(-0.106em);
 }
 
 .title-display:hover {
