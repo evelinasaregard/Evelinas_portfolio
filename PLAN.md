@@ -13,7 +13,8 @@ Hemsida i HTML och vanlig CSS, byggd efter Figma-filen
 | Innehåll | Desktopversionen i Figma gäller (Expertise: Figma, Canva, IT Högskolan …). Expertise visas inte på About |
 | Git | Lokalt repo, commit efter varje steg. Pushas till GitHub (privat repo) |
 | Responsivitet | Mobil först (Figma 375 px) → desktop (Figma 1440 px). Brytpunkt vid 768 px |
-| Konturtext & vågor | "PORTFOLIO", "PROJECT", "ABOUT ME", "LET'S TALK!" och vågorna exporteras som SVG från Figma så att de blir exakt som designen |
+| Konturtext | "PORTFOLIO", "PROJECT", "ABOUT ME" och "LET'S TALK!" är riktig text med CSS-kontur (`-webkit-text-stroke`), så att den kan fyllas vid hover som Figma anger och läses av skärmläsare |
+| Vågor | Exporteras som SVG från Figma |
 | Bilder | Grå platshållare som i Figma tills riktiga bilder finns. Porträttet på About exporteras från Figma |
 
 ## Design-tokens (från Figma)
@@ -39,7 +40,7 @@ assets/images/      Bilder
 - [x] **0. Uppstart** – frågor, plan, repo
 - [x] **1. Grund** – HTML-skelett för alla sidor, CSS-variabler, reset, typografi, grid, brytpunkter
 - [x] **2. Navigation** – desktop: fyra rutor med kant. Mobil: namn + MENU som öppnar menyn (ren CSS)
-- [ ] **3. Footer** – blå "LET'S TALK!" + knappar (Email, LinkedIn, Instagram, Download CV)
+- [x] **3. Footer** – blå "LET'S TALK!" + knappar (Email, LinkedIn, Instagram, Download CV)
 - [ ] **4. Start: Title Section** – namn, roll, PORTFOLIO, vågor
 - [ ] **5. Start: Case Slider** – "SELECTED WORK", kort med nummer, år, bild 4:5, text, Read more
 - [ ] **6. Start: Expertise** – Skills, Tools, Education, Experience

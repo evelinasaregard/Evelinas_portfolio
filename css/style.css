@@ -18,6 +18,8 @@
    6. Hjälpklasser
    7. Länkar
    8. Navigation
+   9. Knappar
+   10. Footer
    ========================================================================== */
 
 
@@ -421,5 +423,99 @@ body {
   .nav-cell:focus-visible {
     outline-offset: -4px;
     outline-color: var(--color-text-inverse);
+  }
+}
+
+
+/* 9. Knappar
+   ==========================================================================
+   Button – kantlinje på blå bakgrund. Hover: fylls ljus, texten blir blå.
+   Fyller hela bredden av sin cell.
+   ========================================================================== */
+
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-stack) var(--grid-gap);
+  border: var(--border-width) solid var(--color-text-inverse);
+  color: var(--color-text-inverse);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.button:hover,
+.button:focus-visible {
+  background-color: var(--color-text-inverse);
+  color: var(--color-accent);
+}
+
+.button:focus-visible {
+  outline-color: var(--color-text-inverse);
+}
+
+
+/* 10. Footer
+   ==========================================================================
+   Blått block, 660 px (mobil) → 900 px (desktop) högt. LET'S TALK! står
+   centrerat i det lediga utrymmet, knapparna ligger längst ner:
+   2 × 2 på mobil, 4 i rad från 768 px.
+   ========================================================================== */
+
+.site-footer {
+  background-color: var(--color-accent);
+  color: var(--color-text-inverse);
+}
+
+.footer-inner {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  row-gap: var(--grid-gap);
+  min-height: var(--size-footer-height);
+  padding-block: var(--spacing-section-y);
+}
+
+/* Konturtext: genomskinlig fyllning + 1 px ljus kontur.
+   Hover på en rad fyller den raden. */
+.footer-heading {
+  align-self: center;
+  overflow: hidden;
+}
+
+.footer-heading-line {
+  display: block;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--color-text-inverse);
+}
+
+.footer-heading-line:hover {
+  color: var(--color-text-inverse);
+}
+
+/* Webbläsaren ritar den lutande texten längre åt höger än Figma
+   (uppmätt ca 0.07–0.09em), så raderna flyttas tillbaka lika mycket.
+   Uttryckt i em så att det stämmer i alla storlekar. */
+.footer-heading-line {
+  transform: translateX(-0.066em);
+}
+
+/* CSS lägger dessutom det negativa teckenavståndet efter sista
+   bokstaven (det gör inte Figma), så högerställd text sticker ut lika
+   mycket. Padding till höger flyttar tillbaka den. */
+.footer-heading-line--right {
+  text-align: right;
+  padding-right: calc(var(--display-footer-letter-spacing) * -1);
+  transform: translateX(-0.088em);
+}
+
+.footer-buttons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--grid-gap);
+}
+
+@media (min-width: 768px) {
+  .footer-buttons {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
