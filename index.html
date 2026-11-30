@@ -11,7 +11,27 @@
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
-    <!-- Steg 2: Navigation -->
+    <nav class="site-nav container" aria-label="Main">
+      <!-- Mobilmenyn öppnas utan JavaScript: checkboxen styr menyn via CSS (:checked) -->
+      <input class="nav-toggle visually-hidden" type="checkbox" id="nav-toggle" aria-controls="nav-menu">
+
+      <div class="nav-cells">
+        <a class="nav-cell" href="index.html" aria-current="page">Evelinas portfolio</a>
+        <a class="nav-cell nav-cell--desktop" href="index.html#work">Work</a>
+        <a class="nav-cell nav-cell--desktop" href="about.html">About</a>
+        <a class="nav-cell nav-cell--desktop" href="#contact">Contact</a>
+        <label class="nav-cell nav-cell--toggle" for="nav-toggle">
+          <span class="nav-toggle-open">Menu</span>
+          <span class="nav-toggle-close">Close</span>
+        </label>
+      </div>
+
+      <ul class="nav-menu" id="nav-menu">
+        <li><a class="link-l" href="index.html#work">Work</a></li>
+        <li><a class="link-l" href="about.html">About</a></li>
+        <li><a class="link-l" href="#contact">Contact</a></li>
+      </ul>
+    </nav>
   </header>
 
   <main id="main">

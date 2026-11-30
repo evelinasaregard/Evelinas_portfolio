@@ -16,6 +16,8 @@
    4. Typografi
    5. Layout & grid
    6. Hjälpklasser
+   7. Länkar
+   8. Navigation
    ========================================================================== */
 
 
@@ -287,4 +289,139 @@ body {
 
 .skip-link:focus {
   transform: none;
+}
+
+
+/* 7. Länkar
+   ========================================================================== */
+
+/* Link Size=L – fet kursiv länk, används i mobilmenyn.
+   Hover: accentfärg + understrykning */
+.link-l {
+  font-size: 18px;
+  font-weight: 700;
+  font-style: italic;
+  line-height: 18px;
+  letter-spacing: 0;
+}
+
+.link-l:hover,
+.link-l:focus-visible {
+  color: var(--color-accent);
+  text-decoration: underline;
+}
+
+
+/* 8. Navigation
+   ==========================================================================
+   Mobil: "Evelinas portfolio" + MENU/CLOSE. Menyn under öppnas med en
+   dold checkbox (#nav-toggle) som label-rutan kryssar i – ingen JS.
+   Desktop (från 900 px): fyra lika breda rutor. Brytpunkten ligger vid
+   900 px och inte 768 px eftersom "EVELINAS PORTFOLIO" inte får plats i
+   en fjärdedel av skärmen smalare än så.
+   ========================================================================== */
+
+.site-nav {
+  padding-block: var(--grid-margin);
+  background-color: var(--color-background);
+}
+
+/* Raden med rutor – ram runt om, streck mellan rutorna */
+.nav-cells {
+  display: flex;
+  border: var(--border-width) solid var(--color-border);
+}
+
+.nav-cell {
+  display: flex;
+  align-items: center;
+  padding: 8px 12px;
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+
+.nav-cell + .nav-cell {
+  border-left: var(--border-width) solid var(--color-border);
+}
+
+/* Första rutan fyller ut, MENU-knappen tar bara den plats den behöver */
+.nav-cell:first-child {
+  flex: 1 0 0;
+}
+
+.nav-cell--toggle {
+  cursor: pointer;
+  user-select: none;
+}
+
+.nav-cell--desktop {
+  display: none;
+}
+
+/* MENU visas när menyn är stängd, CLOSE när den är öppen */
+.nav-toggle-close {
+  display: none;
+}
+
+.nav-toggle:checked ~ .nav-cells .nav-toggle-open {
+  display: none;
+}
+
+.nav-toggle:checked ~ .nav-cells .nav-toggle-close {
+  display: inline;
+}
+
+/* Tangentbordsfokus på den dolda checkboxen visas på MENU-rutan */
+.nav-toggle:focus-visible ~ .nav-cells .nav-cell--toggle {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -4px;
+}
+
+/* Den utfällda menyn – ram på tre sidor, hänger ihop med rutorna ovanför */
+.nav-menu {
+  display: none;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 24px 12px;
+  border: var(--border-width) solid var(--color-border);
+  border-top: 0;
+}
+
+.nav-toggle:checked ~ .nav-menu {
+  display: flex;
+}
+
+/* flex gör att raden blir exakt länkens 18 px (ärver inte body:s 24 px) */
+.nav-menu > li {
+  display: flex;
+}
+
+@media (min-width: 900px) {
+  .nav-cell {
+    flex: 1 0 0;
+    min-width: 0;
+  }
+
+  .nav-cell--desktop {
+    display: flex;
+  }
+
+  .nav-cell--toggle,
+  .nav-menu,
+  .nav-toggle:checked ~ .nav-menu {
+    display: none;
+  }
+
+  /* Hover: rutan fylls svart och texten blir ljus */
+  .nav-cell:hover,
+  .nav-cell:focus-visible {
+    background-color: var(--color-text);
+    color: var(--color-text-inverse);
+  }
+
+  .nav-cell:focus-visible {
+    outline-offset: -4px;
+    outline-color: var(--color-text-inverse);
+  }
 }

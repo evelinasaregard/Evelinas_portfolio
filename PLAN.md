@@ -11,7 +11,7 @@ Hemsida i HTML och vanlig CSS, byggd efter Figma-filen
 | JavaScript | Inget. Mobilmenyn öppnas med ren CSS, case-slidern är CSS scroll-snap |
 | Innehåll | Desktopversionen i Figma gäller (Expertise: Figma, Canva, IT Högskolan …). Expertise visas inte på About |
 | Git | Lokalt repo, commit efter varje steg. Pushas till GitHub (privat repo) |
-| Responsivitet | Mobil först (Figma 375 px) → desktop (Figma 1440 px). Brytpunkt vid 768 px, fler vid behov |
+| Responsivitet | Mobil först (Figma 375 px) → desktop (Figma 1440 px). Grid byter vid 768 px, navigationen vid 900 px (texten får inte plats tidigare) |
 | Konturtext & vågor | "PORTFOLIO", "PROJECT", "ABOUT ME", "LET'S TALK!" och vågorna exporteras som SVG från Figma så att de blir exakt som designen |
 | Bilder | Grå platshållare som i Figma tills riktiga bilder finns. Porträttet på About exporteras från Figma |
 
@@ -37,7 +37,7 @@ assets/images/      Bilder
 
 - [x] **0. Uppstart** – frågor, plan, repo
 - [x] **1. Grund** – HTML-skelett för alla sidor, CSS-variabler, reset, typografi, grid, brytpunkter
-- [ ] **2. Navigation** – desktop: fyra rutor med kant. Mobil: namn + MENU som öppnar menyn (ren CSS)
+- [x] **2. Navigation** – desktop: fyra rutor med kant. Mobil: namn + MENU som öppnar menyn (ren CSS)
 - [ ] **3. Footer** – blå "LET'S TALK!" + knappar (Email, LinkedIn, Instagram, Download CV)
 - [ ] **4. Start: Title Section** – namn, roll, PORTFOLIO, vågor
 - [ ] **5. Start: Case Slider** – "SELECTED WORK", kort med nummer, år, bild 4:5, text, Read more
