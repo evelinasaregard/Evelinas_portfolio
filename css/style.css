@@ -805,8 +805,8 @@ body {
 }
 
 /* Porträttet är en utklippt PNG med genomskinlig bakgrund.
-   Skuggan är filter: drop-shadow, som följer formen (box-shadow ritar en
-   rektangel runt hela rutan, så den tomma ytan ser ut som ett vitt kort).
+   Ingen skugga (Figmas skugga på rutan är borttagen med flit, den syntes
+   som en grå dimma runt personen).
    Bildens storlek och läge i rutan är uppmätta mot Figma. */
 .portrait-card {
   position: relative;
@@ -814,7 +814,6 @@ body {
   align-self: end;
   height: 300px;
   overflow: hidden;
-  filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.15));
 }
 
 /* Mobil: full bredd, centrerad på höjden (som object-fit: cover) */
