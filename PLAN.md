@@ -9,13 +9,13 @@ Hemsida i HTML och vanlig CSS, byggd efter Figma-filen
 |---|---|
 | Typsnitt | `Helvetica, Arial, sans-serif` – inga fontfiler |
 | JavaScript | Inget. Mobilmenyn öppnas med ren CSS, case-slidern är CSS scroll-snap |
-| Navigation | Första rutan heter "Evelina" (inte "Evelinas portfolio" som i Figma) så att den får plats från 768 px |
+| Navigation | Första rutan heter "HOME" (som i Figma). Navigationen ligger kvar överst när man scrollar (sticky) och blir blå vid hover |
 | Innehåll | Desktopversionen i Figma gäller (Expertise: Figma, Canva, IT Högskolan …). Expertise visas inte på About |
 | Git | Lokalt repo, commit efter varje steg. Pushas till GitHub (privat repo) |
 | Responsivitet | Mobil först (Figma 375 px) → desktop (Figma 1440 px). Brytpunkt vid 768 px. About-texten och porträttet hamnar bredvid varandra först från 1200 px (annars bryts ord mitt i) |
 | Konturtext | "PORTFOLIO", "PROJECT", "ABOUT ME" och "LET'S TALK!" är riktig text med CSS-kontur (`-webkit-text-stroke`), så att den kan fyllas vid hover som Figma anger och läses av skärmläsare |
 | Vågor | Exporteras som SVG från Figma |
-| Bilder | Grå platshållare som i Figma tills riktiga bilder finns. Porträttet på About är Figmas genomskinliga PNG (1,9 MB), utan Figmas skugga och utan beskärning nertill (båda med flit – hela bilden syns, linjerna får sticka ut i sidled från 768 px). Kan göras mindre som WebP (behåller genomskinligheten), t.ex. med squoosh.app |
+| Bilder | Grå platshållare som i Figma tills riktiga bilder finns. Porträttet på About är Figmas genomskinliga PNG (1,9 MB), visas helt i en ruta med bildens proportioner (som i Figma), utan Figmas skugga (borttagen med flit). Kan göras mindre som WebP (behåller genomskinligheten), t.ex. med squoosh.app |
 
 ## Design-tokens (från Figma)
 
