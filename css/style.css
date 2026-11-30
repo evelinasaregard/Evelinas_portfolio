@@ -813,7 +813,12 @@ body {
   grid-column: 2 / -1;
   align-self: end;
   height: 300px;
-  overflow: hidden;
+  /* Klipp bilden i sidled och nertill (mot footern), men inte upptill –
+     annars bryts de blå linjerna vid rutans överkant.
+     overflow-x: clip hindrar att bilden gör sidan bredare,
+     clip-path klipper nertill men låter bilden gå 100 px uppåt. */
+  overflow-x: clip;
+  clip-path: inset(-100px 0 0 0);
 }
 
 /* Mobil: full bredd, centrerad på höjden (som object-fit: cover) */
