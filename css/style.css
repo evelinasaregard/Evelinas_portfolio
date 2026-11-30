@@ -842,8 +842,19 @@ body {
 }
 
 /* Från 768 px: samma beskärning som Figmas desktop – bilden är förstorad
-   och något utdragen på höjden, och sticker ut utanför rutan */
+   och något utdragen på höjden, och sticker ut utanför rutan.
+   Linjerna får sticka ut även i sidled (bara nederkanten klipps), och
+   sektionen klipper i sidled så att sidan inte blir bredare än skärmen. */
 @media (min-width: 768px) {
+  .about-statement {
+    overflow-x: clip;
+  }
+
+  .portrait-card {
+    overflow-x: visible;
+    clip-path: inset(-100px -100px 0 0);
+  }
+
   .portrait-card img {
     top: -5.38%;
     left: -8.32%;
