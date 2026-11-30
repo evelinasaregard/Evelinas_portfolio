@@ -556,13 +556,24 @@ body {
   overflow: hidden;
 }
 
-/* PORTFOLIO – konturtext i accentfärg */
+/* Hover enligt Figma: namn och roll blir kursiva (Helvetica Oblique har
+   samma bredd, så inget flyttar sig) */
+.title-name:hover,
+.title-role:hover {
+  font-style: oblique;
+}
+
+/* PORTFOLIO – konturtext i accentfärg, fylls vid hover */
 .title-display {
   color: transparent;
   -webkit-text-stroke: 1px var(--color-accent);
   text-align: center;
   /* Den lutande texten hamnar lite till höger jämfört med Figma */
   transform: translateX(-0.04em);
+}
+
+.title-display:hover {
+  color: var(--color-accent);
 }
 
 /* Vågen – SVG:n ligger på samma plats i sin ruta som i Figma */
@@ -905,6 +916,16 @@ body {
 .case-label {
   text-align: center;
   padding-left: var(--h3-letter-spacing);
+}
+
+/* Hover enligt Figma (samma komponent som startsidans titel):
+   CASE 0X blir kursiv, PROJECT fylls */
+.case-label:hover {
+  font-style: oblique;
+}
+
+.case-display:hover {
+  color: var(--color-accent);
 }
 
 .case-display {
