@@ -24,6 +24,7 @@
    12. Start: Case Slider
    13. Start: Expertise
    14. About
+   15. Case-sidor
    ========================================================================== */
 
 
@@ -703,6 +704,8 @@ body {
    pil som i Figma). Andra datorer använder sin vanliga pil. */
 .arrow {
   font-family: "Apple Symbols", var(--font-family);
+  /* Apple Symbols har andra mått än Helvetica – utan detta blir raden högre */
+  line-height: 1;
 }
 
 .read-more:hover,
@@ -837,5 +840,264 @@ body {
     width: 99.93%;
     height: 111.52%;
     object-fit: fill;
+  }
+}
+
+
+/* 15. Case-sidor
+   ==========================================================================
+   Titel, intro, bildpar, färgpalett, helbilder och case-navigering.
+   Varje block har 24 px (mobil) → 32 px (desktop) luft under sig.
+   ========================================================================== */
+
+/* Grå platshållare för bilder – byts mot <img> när bilderna finns */
+.placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background-color: var(--color-surface);
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.placeholder img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Textlänk (Link Size=S) – hover: accentfärg + understrykning */
+.text-link {
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.text-link:hover,
+.text-link:focus-visible {
+  color: var(--color-accent);
+  text-decoration: underline;
+}
+
+/* --- Titel: CASE 01 + PROJECT ---------------------------------------- */
+
+.case-title {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 90px minmax(0, 1fr);
+  row-gap: var(--spacing-stack);
+  min-height: clamp(353px, 325.887px + 7.23vw, 430px);
+  padding-block: var(--spacing-section-y);
+}
+
+/* Spärrad centrerad text – padding vänster kompenserar spärrningen
+   efter sista bokstaven (se Title Section på startsidan) */
+.case-label {
+  text-align: center;
+  padding-left: var(--h3-letter-spacing);
+}
+
+.case-display {
+  grid-row: 3;
+  align-self: center;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--color-accent);
+  text-align: center;
+  /* Den lutande texten hamnar lite till höger jämfört med Figma */
+  transform: translateX(-0.027em);
+}
+
+/* --- Intro: Backstory, The case, Team & tools ------------------------- */
+
+.case-intro {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+  column-gap: var(--grid-gap);
+  row-gap: var(--spacing-stack);
+  padding-top: var(--spacing-section-y);
+  padding-bottom: var(--spacing-stack);
+}
+
+.case-block--backstory,
+.case-intro-right {
+  grid-column: 1 / -1;
+}
+
+.case-intro-right {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-stack);
+}
+
+.case-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--grid-gap);
+}
+
+.case-block-label {
+  font-size: inherit;
+  font-weight: 400;
+  line-height: inherit;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+}
+
+/* --- Bildpar och helbild ---------------------------------------------- */
+
+.image-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--grid-gap);
+  padding-bottom: var(--spacing-stack);
+}
+
+.image-pair .placeholder {
+  height: clamp(420px, 342.535px + 20.657vw, 640px);
+}
+
+.image-full {
+  padding-bottom: var(--spacing-stack);
+}
+
+.image-full .placeholder {
+  height: clamp(240px, 49.859px + 50.704vw, 780px);
+}
+
+/* --- Färgpalett --------------------------------------------------------
+   Mosaik utan mellanrum. Mobil: primär överst, mörk + ljus, tre gråa.
+   Desktop: primär + mörk + ljus på första raden, tre gråa på andra. */
+
+.color-palette {
+  padding-bottom: var(--spacing-stack);
+}
+
+.palette {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.swatch {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 140px;
+  padding: var(--grid-gap);
+  background-color: var(--swatch);
+  color: var(--color-text-inverse);
+}
+
+.swatch--dark-text {
+  color: var(--color-text);
+}
+
+.swatch--primary {
+  grid-column: 1 / -1;
+  height: 200px;
+}
+
+.swatch--dark,
+.swatch--light {
+  grid-column: span 3;
+}
+
+.swatch--gray-500,
+.swatch--gray-300,
+.swatch--gray-200 {
+  grid-column: span 2;
+}
+
+/* --- Case-navigering -------------------------------------------------- */
+
+.case-nav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--grid-gap);
+  padding-top: var(--spacing-stack);
+  padding-bottom: var(--spacing-section-y);
+  border-top: var(--border-width) solid var(--color-border);
+}
+
+.case-nav-home {
+  justify-self: start;
+}
+
+.case-nav-next {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: end;
+}
+
+.case-nav-top {
+  grid-column: 1 / -1;
+  justify-self: center;
+}
+
+@media (min-width: 768px) {
+  /* Fast höjd som i Figma – PROJECT får sticka ut ur sin rad
+     istället för att göra sektionen högre */
+  .case-title {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: minmax(0, 0.25fr) minmax(0, 1fr);
+    height: clamp(353px, 325.887px + 7.23vw, 430px);
+  }
+
+  .case-display {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+
+  .case-block--backstory {
+    grid-column: 1 / span 5;
+    align-self: end;
+  }
+
+  .case-intro-right {
+    grid-column: 7 / -1;
+    grid-row: 1;
+  }
+
+  .image-pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .palette {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .swatch {
+    height: 200px;
+  }
+
+  .swatch--primary {
+    grid-column: span 6;
+    height: 320px;
+  }
+
+  .swatch--dark,
+  .swatch--light {
+    height: 320px;
+  }
+
+  .swatch--gray-500,
+  .swatch--gray-300,
+  .swatch--gray-200 {
+    grid-column: span 4;
+  }
+
+  .case-nav {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .case-nav-top {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .case-nav-next {
+    grid-column: 3;
   }
 }

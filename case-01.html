@@ -35,32 +35,58 @@
   </header>
 
   <main id="main">
-    <section class="case-title">
-      <!-- Steg 8: Title Section -->
+    <section class="case-title container">
+      <p class="case-label h3">Case 01</p>
+      <h1 class="case-display display">Project</h1>
     </section>
 
-    <section class="case-intro">
-      <!-- Steg 8: Case Intro -->
+    <!-- TODO: byt ut texterna nedan mot projektets riktiga innehåll -->
+    <section class="case-intro container" aria-label="About the project">
+      <div class="case-block case-block--backstory">
+        <h2 class="case-block-label">Backstory</h2>
+        <p>Who was the client and what was the background? Describe the starting point of the project in two or three sentences.</p>
+      </div>
+      <div class="case-intro-right">
+        <div class="case-block">
+          <h2 class="case-block-label">The case</h2>
+          <p>What was the brief? Describe what you set out to create and what the result needed to communicate.</p>
+        </div>
+        <div class="case-block">
+          <h2 class="case-block-label">Team &amp; tools</h2>
+          <p>Your name (and team members)<br>Tools: Figma, Illustrator, After Effects</p>
+        </div>
+      </div>
     </section>
 
-    <section class="image-pair">
-      <!-- Steg 8: Image Pair -->
+    <!-- Byt platshållarna mot <img src="..." alt="..."> när bilderna finns -->
+    <section class="image-pair container" aria-label="Project images">
+      <div class="placeholder"><span>Image</span></div>
+      <div class="placeholder"><span>Image</span></div>
     </section>
 
-    <section class="color-palette">
-      <!-- Steg 8: Color Palette -->
+    <section class="color-palette container" aria-label="Color palette">
+      <ul class="palette">
+        <li class="swatch swatch--primary" style="--swatch: #1540e4"><span>Primary</span> <span>#1540E4</span></li>
+        <li class="swatch swatch--dark" style="--swatch: #242424"><span>Dark</span> <span>#242424</span></li>
+        <li class="swatch swatch--light swatch--dark-text" style="--swatch: #f1f1f1"><span>Light</span> <span>#F1F1F1</span></li>
+        <li class="swatch swatch--gray-500" style="--swatch: #484848"><span>Gray 500</span> <span>#484848</span></li>
+        <li class="swatch swatch--gray-300 swatch--dark-text" style="--swatch: #989898"><span>Gray 300</span> <span>#989898</span></li>
+        <li class="swatch swatch--gray-200 swatch--dark-text" style="--swatch: #c3c3c3"><span>Gray 200</span> <span>#C3C3C3</span></li>
+      </ul>
     </section>
 
-    <section class="image-full">
-      <!-- Steg 8: Image Full -->
+    <section class="image-full container" aria-label="Project image">
+      <div class="placeholder"><span>Image</span></div>
     </section>
 
-    <section class="image-full">
-      <!-- Steg 8: Image Full -->
+    <section class="image-full container" aria-label="Project image">
+      <div class="placeholder"><span>Image</span></div>
     </section>
 
-    <nav class="case-nav" aria-label="Case navigation">
-      <!-- Steg 8: Case Nav -->
+    <nav class="case-nav container" aria-label="Case navigation">
+      <a class="text-link case-nav-home" href="index.html">Home</a>
+      <a class="text-link case-nav-top" href="#top">Back to top</a>
+      <a class="text-link case-nav-next" href="case-02.html">Next case <span class="arrow" aria-hidden="true">→</span></a>
     </nav>
   </main>
 
