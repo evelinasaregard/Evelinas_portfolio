@@ -852,7 +852,7 @@ body {
 
   .portrait-card {
     overflow-x: visible;
-    clip-path: inset(-100px -100px 0 0);
+    clip-path: inset(-100px -100px 0 -100px);
   }
 
   .portrait-card img {
